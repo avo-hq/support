@@ -250,10 +250,11 @@ jobs:
           gh release create "$TAG" "${args[@]}"
 
       # Package path: the payload this run just built names every issue the
-      # range's PRs closed. `ws announce` is idempotent on the event id — the
-      # tagged commit — so a re-run, or a second gem tagged from the same
-      # commit, posts nothing twice. continue-on-error, like every step of the
-      # announcement: a failure here must not skip the avohq.io publish below.
+      # range's PRs closed. `ws announce` keeps one comment per issue or PR and
+      # adds this gem to it, so a re-run posts nothing twice and a second gem
+      # tagged from the same commit joins the first gem's comment.
+      # continue-on-error, like every step of the announcement: a failure here
+      # must not skip the avohq.io publish below.
       - name: Announce the issues this release closed
         if: steps.detect.outputs.package != '' && steps.app-token.outcome == 'success'
         continue-on-error: true
