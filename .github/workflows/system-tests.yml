@@ -189,7 +189,8 @@ jobs:
 
       - name: Run tests
         id: run_tests
-        run: bundle exec rspec spec/system
+        # Feature specs take seconds, so they share this job's setup instead of running a workflow of their own.
+        run: bundle exec rspec $(ls -d spec/features spec/system 2>/dev/null)
 
       - name: Save gem cache
         if: always()
