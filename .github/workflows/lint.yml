@@ -83,5 +83,9 @@ jobs:
       - run: yarn add global eslint@6.8.0 eslint-plugin-sort-imports-es6-autofix@^0.5.0 eslint-config-airbnb@^18.1.0 eslint-config-airbnb-base@^14.1.0 babel-eslint@^10.1.0 eslint-plugin-import@^2.20.2
       - name: eslint
         uses: reviewdog/action-eslint@v1
+        env:
+          # eslint 6 loads v8-compile-cache, which compiles every required file as CommonJS and throws on the
+          # ES module that get-intrinsic 1.3.2 requires on Node 22.
+          DISABLE_V8_COMPILE_CACHE: 1
         with:
           reporter: github-pr-review
